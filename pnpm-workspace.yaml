@@ -1,0 +1,36 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+
+# Versions copied from hubsabai-platform-frontend's catalog so the POC matches the main repo.
+catalog:
+  next: 16.4.6
+  next-themes: 0.4.6
+  react: 19.2.7
+  react-dom: 19.2.7
+  typescript: ^6.0.3
+  "@types/node": ^26.1.1
+  "@types/react": 19.2.17
+  "@types/react-dom": 19.2.3
+  "lucide-react": 1.60.0
+  "@tanstack/react-virtual": ^3.14.5
+  "recharts": ^3.9.2
+  "date-fns": ^4.4.0
+  "react-hook-form": ^7.60.0
+  "tailwindcss": ^4.1.11
+  "@tailwindcss/postcss": ^4.1.11
+  "babel-plugin-react-compiler": ^1.0.0
+
+overrides:
+  # Same as the main repo: monaco-editor declares dompurify 3.4.15 but runs its own bundled copy
+  dompurify: ^3.4.17
+
+# Same supply-chain cooldown as the main repo: don't resolve public packages published < 24h ago
+minimumReleaseAge: 1440

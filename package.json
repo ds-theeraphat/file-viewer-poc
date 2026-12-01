@@ -1,0 +1,20 @@
+{
+  "name": "file-viewer-poc",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Private POC for File Viewer V1 (AB#2255). Not the main repo.",
+  "scripts": {
+    "dev": "pnpm --filter playground dev",
+    "build": "pnpm --filter playground build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "check:components": "node scripts/check-components.mjs"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  },
+  "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975",
+  "engines": {
+    "node": ">=20"
+  }
+}

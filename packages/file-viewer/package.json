@@ -1,0 +1,34 @@
+{
+  "name": "@workspace/file-viewer",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "description": "One <FileViewer> for every file type. A MIME switch picks the viewer; screens never import a viewer library.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "catalog:",
+    "@workspace/file-content": "workspace:*",
+    "@workspace/ui": "workspace:*",
+    "lucide-react": "catalog:",
+    "monaco-editor": "0.58.0",
+    "papaparse": "^5.5.3",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "xml-formatter": "^3.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/papaparse": "^5.3.16",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@workspace/typescript-config": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./mime": "./src/lib/mime.ts"
+  }
+}
