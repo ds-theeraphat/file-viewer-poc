@@ -1,0 +1,395 @@
+/* React Flow ships its CSS in @layer xyflow; declare it below components/utilities so our overrides win */
+@layer theme, base, xyflow, components, utilities;
+@import "tw-animate-css";
+@import "tailwindcss";
+@import "@workspace/assets/fonts/inter/inter.css"; /* self-hosted Inter, all weights; shared with keycloak-theme */
+@import "shadcn/tailwind.css"; /* radix-mira's data-open/data-active variants map onto Radix data-state */
+@source "../../../apps/**/*.{ts,tsx}";
+@source "../../../components/**/*.{ts,tsx}";
+@source "../**/*.{ts,tsx}";
+@source "../../../data-table/src/**/*.{ts,tsx}";
+@source "../../../data-table/backup/**/*.{ts,tsx}";
+@source "../../../react-flow/src/**/*.{ts,tsx}";
+@source "../../../crud/src/**/*.{ts,tsx}";
+@source "../../../collection/src/**/*.{ts,tsx}";
+@source "../../../auth/src/**/*.{ts,tsx}";
+@source "../../../file-viewer/src/**/*.{ts,tsx}"; /* POC: not in the main repo yet */
+@source "../../../crud/node_modules/@rjsf/shadcn/lib/**/*.js";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Default */
+  --background: oklch(0.9785 0.0045 258.3245); /* #f6f8fb */
+  --foreground: oklch(0.2154 0.0379 273.7726); /* #14182b */
+  --card: oklch(1 0 0); /* #ffffff */
+  --card-foreground: oklch(0.2154 0.0379 273.7726); /* #14182b */
+  --popover: oklch(1 0 0); /* #ffffff */
+  --popover-foreground: oklch(0.2154 0.0379 273.7726); /* #14182b */
+  --primary: oklch(0.4139 0.1223 256.4924); /* #164a8c */
+  --primary-foreground: oklch(1 0 0); /* #ffffff */
+  --secondary: oklch(0.9573 0.0074 260.7315); /* #eef1f6 */
+  --secondary-foreground: oklch(0.2154 0.0379 273.7726); /* #14182b */
+  --muted: oklch(0.9573 0.0074 260.7315); /* #eef1f6 */
+  --muted-foreground: oklch(0.6509 0.023 271.0471); /* #8a8f9e */
+  --accent: oklch(0.9315 0.0115 252.0916); /* #e3e9f0 */
+  --accent-foreground: oklch(0.2154 0.0379 273.7726); /* #14182b */
+  --destructive: oklch(0.6378 0.2373 25.4359); /* #fb2c36 */
+  --destructive-foreground: oklch(0.2154 0.0379 273.7726); /* #14182b */
+  --border: oklch(0.93 0.0104 261.7884); /* #e4e8ef */
+  --input: oklch(0.93 0.0104 261.7884); /* #e4e8ef */
+  --ring: oklch(0.4139 0.1223 256.4924); /* #164a8c */
+  --chart-1: oklch(0.7266 0.1225 200.9278); /* #0abdc6 */
+  --chart-2: oklch(0.4944 0.103 234.2776); /* #036a93 */
+  --chart-3: oklch(0.8777 0.0743 201.2006); /* #9be6eb */
+  --chart-4: oklch(0.6194 0.2393 1.1456); /* #ed1c7d */
+  --chart-5: oklch(0.3337 0.0557 302.7848); /* #3c2f4e */
+  --sidebar: oklch(0.9418 0.0092 258.3362); /* #e8ecf2 */
+  --sidebar-foreground: oklch(0.2154 0.0379 273.7726); /* #14182b */
+  --sidebar-primary: oklch(0.4139 0.1223 256.4924); /* #164a8c */
+  --sidebar-primary-foreground: oklch(1 0 0); /* #ffffff */
+  --sidebar-accent: oklch(0.8854 0.0134 251.5702); /* #d3dae2 */
+  --sidebar-accent-foreground: oklch(0.2154 0.0379 273.7726); /* #14182b */
+  --sidebar-border: oklch(0.93 0.0104 261.7884); /* #e4e8ef */
+  --sidebar-ring: oklch(0.4139 0.1223 256.4924); /* #164a8c */
+  --font-sans: Inter, sans-serif;
+  --font-serif: Inter, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 0.5rem; /* Figma Radius sm/md/lg = 4/6/8 derive from this */
+  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.05);
+  --shadow-xs: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.05);
+  --shadow-sm: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.1), 0 1px 2px -1px hsl(0 0% 10.1961% / 0.1);
+  --shadow: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.1), 0 1px 2px -1px hsl(0 0% 10.1961% / 0.1);
+  --shadow-md: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.1), 0 2px 4px -1px hsl(0 0% 10.1961% / 0.1);
+  --shadow-lg: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.1), 0 4px 6px -1px hsl(0 0% 10.1961% / 0.1);
+  --shadow-xl: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.1), 0 8px 10px -1px hsl(0 0% 10.1961% / 0.1);
+  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.25);
+
+  /* Brand: placeholder value (same as primary) until Design sets it */
+  --brand: oklch(0.4139 0.1223 256.4924); /* #164a8c */
+
+  /* Status color */
+  --success: oklch(0.7019 0.1577 160.4375); /* #00bc7d */
+  --warning: oklch(0.6996 0.202 44.4414); /* #ff6900 */
+  --processing: oklch(0.7224 0.1298 217.9549); /* #00b8db */
+  --cancelled: oklch(0.552 0.0153 285.8863); /* #71717b */
+  --pending: oklch(0.8544 0.1746 89.6364); /* #fcc800 */
+  --error: oklch(0.6378 0.2373 25.4359); /* #fb2c36 */
+}
+
+.dark {
+  /* Default */
+  --background: oklch(0.2499 0.0257 258.3335); /* #1a222e */
+  --foreground: oklch(0.9365 0.0087 264.5207); /* #e7eaf0 */
+  --card: oklch(0.2819 0.0256 255.7329); /* #212a36 */
+  --card-foreground: oklch(0.9365 0.0087 264.5207); /* #e7eaf0 */
+  --popover: oklch(0.2819 0.0256 255.7329); /* #212a36 */
+  --popover-foreground: oklch(0.9365 0.0087 264.5207); /* #e7eaf0 */
+  --primary: oklch(0.4139 0.1223 256.4924); /* #164a8c */
+  --primary-foreground: oklch(1 0 0); /* #ffffff */
+  --secondary: oklch(0.31 0.025 255.71); /* #28313d */
+  --secondary-foreground: oklch(0.9365 0.0087 264.5207); /* #e7eaf0 */
+  --muted: oklch(0.31 0.025 255.71); /* #28313d */
+  --muted-foreground: oklch(0.7183 0.0327 258.9413); /* #98a5b9 */
+  --accent: oklch(0.3499 0.0274 259.1446); /* #323b49 */
+  --accent-foreground: oklch(0.9365 0.0087 264.5207); /* #e7eaf0 */
+  --destructive: oklch(0.6378 0.2373 25.4359); /* #fb2c36 */
+  --destructive-foreground: oklch(0.2154 0.0379 273.7726); /* #14182b */
+  --border: oklch(1 0 0 / 10.2%); /* #ffffff1a */
+  --input: oklch(1 0 0 / 10.2%); /* #ffffff1a */
+  --ring: oklch(0.6027 0.1281 256.04); /* #4a82cc */
+  --chart-1: oklch(0.7266 0.1225 200.9278); /* #0abdc6 */
+  --chart-2: oklch(0.4944 0.103 234.2776); /* #036a93 */
+  --chart-3: oklch(0.8777 0.0743 201.2006); /* #9be6eb */
+  --chart-4: oklch(0.6194 0.2393 1.1456); /* #ed1c7d */
+  --chart-5: oklch(0.3337 0.0557 302.7848); /* #3c2f4e */
+  --sidebar: oklch(0.2068 0.0251 256.4747); /* #101823 */
+  --sidebar-foreground: oklch(0.9365 0.0087 264.5207); /* #e7eaf0 */
+  --sidebar-primary: oklch(1 0 0); /* #ffffff */
+  --sidebar-primary-foreground: oklch(1 0 0); /* #ffffff */
+  --sidebar-accent: oklch(0.3499 0.0274 259.1446); /* #323b49 */
+  --sidebar-accent-foreground: oklch(0.9365 0.0087 264.5207); /* #e7eaf0 */
+  --sidebar-border: oklch(1 0 0 / 10.2%); /* #ffffff1a */
+  --sidebar-ring: oklch(0.6027 0.1281 256.04); /* #4a82cc */
+  --font-sans: Inter, sans-serif;
+  --font-serif: Inter, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 0.5rem; /* Figma Radius sm/md/lg = 4/6/8 derive from this */
+  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.05);
+  --shadow-xs: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.05);
+  --shadow-sm: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.1), 0 1px 2px -1px hsl(0 0% 10.1961% / 0.1);
+  --shadow: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.1), 0 1px 2px -1px hsl(0 0% 10.1961% / 0.1);
+  --shadow-md: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.1), 0 2px 4px -1px hsl(0 0% 10.1961% / 0.1);
+  --shadow-lg: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.1), 0 4px 6px -1px hsl(0 0% 10.1961% / 0.1);
+  --shadow-xl: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.1), 0 8px 10px -1px hsl(0 0% 10.1961% / 0.1);
+  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 10.1961% / 0.25);
+
+  /* Brand: placeholder value (same as primary) until Design sets it */
+  --brand: oklch(0.4139 0.1223 256.4924); /* #164a8c */
+
+  /* Status color */
+  --success: oklch(0.7019 0.1577 160.4375); /* #00bc7d */
+  --warning: oklch(0.6996 0.202 44.4414); /* #ff6900 */
+  --processing: oklch(0.7224 0.1298 217.9549); /* #00b8db */
+  --cancelled: oklch(0.552 0.0153 285.8863); /* #71717b */
+  --pending: oklch(0.8544 0.1746 89.6364); /* #fcc800 */
+  --error: oklch(0.6378 0.2373 25.4359); /* #fb2c36 */
+}
+
+@theme inline {
+  /* Default */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+
+  /* Brand */
+  --color-brand: var(--brand);
+
+  /* Status color */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-processing: var(--processing);
+  --color-cancelled: var(--cancelled);
+  --color-pending: var(--pending);
+  --color-error: var(--error);
+}
+
+@layer components {
+  /* Use in component tags such as 
+    <div className="typography">...<div>, 
+    and under these tag it will automatic styled 
+  */
+}
+
+@layer utilities {
+  /* Reserves the scrollbar track so content doesn't shift when a pane starts scrolling */
+  .scrollbar-gutter-stable {
+    scrollbar-gutter: stable;
+  }
+
+  /* radix-mira highlights Command items with bg-muted, a resting-fill token; point them at the
+     hover token (accent) so they match dropdown/select, without editing the stock command.tsx */
+  [data-slot="command-item"][data-selected="true"] {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* radix-mira's ghost hover (bg-muted) is ~1.05:1 on the page and invisible on the navbar/sidebar;
+     every ghost button uses the sidebar hover token instead, also while
+     its menu is open. Matches data-variant, not data-slot: <XTrigger asChild> overwrites data-slot. */
+  :is(button, a)[data-variant="ghost"]:is(:hover, [aria-expanded="true"]) {
+    background-color: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
+  }
+
+  /* React Flows */
+  .ds-flow .react-flow__minimap {
+    @apply !bg-background !border-foreground !rounded !border;
+  }
+
+  .ds-flow .react-flow__minimap-node {
+    @apply !fill-muted-foreground;
+  }
+
+  .ds-flow .react-flow__controls {
+    @apply !gap-1 !shadow-none;
+  }
+  .ds-flow .react-flow__controls-button {
+    @apply !bg-background !border-1 !border-foreground hover:!bg-accent hover:!text-accent-foreground !rounded;
+  }
+
+  /* Login background — Figma "Hubsabai" nodes 218:156 (plate) and 218:158 (teal
+     glow). Values are Figma's own gradient stops, with the userSpaceOnUse radii
+     converted to percentages of the 1920x1080 artboard.
+
+     Node 218:157 is deliberately NOT reproduced. It is two linear-gradients whose
+     stops both sit at 1.25%, which paints a hard-edged 24px band down the left and
+     13.5px across the top rather than a fade or a repeating grid — a Figma artifact,
+     not a design intent. Confirm with Design before restoring it. */
+  .authen-gradient {
+    background:
+      radial-gradient(
+        ellipse 26% 27.8% at 50% 41.7%,
+        rgba(10, 189, 198, 0.14) 0%,
+        rgba(3, 106, 147, 0.05) 55%,
+        rgba(3, 106, 147, 0) 76%
+      ),
+      radial-gradient(ellipse 120% 90% at 78% 40%, #0d3a70 0%, #0c2d57 27.5%, #0a1f3d 55%, #071731 100%), #071731;
+  }
+
+  .spreadsheet {
+    background: var(--background);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+
+  .spreadsheet .Spreadsheet__cell {
+    background: var(--background);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+
+  .spreadsheet .Spreadsheet__header {
+    background: var(--background);
+    color: var(--popover-foreground);
+    border-color: var(--border);
+  }
+
+  .spreadsheet .Spreadsheet__activeCell {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .card-gradient {
+    background-image: linear-gradient(to top right, oklch(0.35 0.03 195.73), oklch(0.25 0.005 89.99));
+    color: #fa4141;
+  }
+
+  @keyframes spin-processing {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes spin-reverse {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+
+  .animate-spin-reverse {
+    animation: spin-reverse 1s linear infinite;
+  }
+
+  .processing-spinner {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+  }
+
+  .processing-spinner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--color-processing);
+    border-radius: 50%;
+    opacity: 0.5;
+    box-sizing: border-box;
+  }
+
+  .processing-spinner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid var(--color-processing);
+    border-radius: 50%;
+    box-sizing: border-box;
+    animation: spin-processing 1s linear infinite;
+  }
+
+  .processing-spinner .center-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-processing);
+    border-radius: 50%;
+    top: 4px;
+    left: 4px;
+    z-index: 1;
+  }
+
+  .processing-spinner-size {
+    width: 16px;
+    height: 16px;
+  }
+
+  .text-ellipsis-start {
+    direction: rtl;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .text-ellipsis-middle {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Note: true middle truncation requires JS manipulation for precise behavior */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Shadcn button cursor pointer (hovering) */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

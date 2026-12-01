@@ -1,0 +1,21 @@
+{
+  "extends": "@workspace/typescript-config/base.json",
+  "compilerOptions": {
+    // Source-only package consumed by the Next apps, so resolve the way they do.
+    // base.json's NodeNext would demand `.js` extensions on relative imports that
+    // are actually `.ts` files.
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    // `openapi-ts.config.ts` pulls in `hey-api-config`, which imports with `.ts` extensions.
+    "allowImportingTsExtensions": true,
+    "declaration": false,
+    "declarationMap": false,
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@workspace/utils/*": ["./src/*"]
+    }
+  },
+  "include": ["."],
+  "exclude": ["node_modules", "dist"]
+}
